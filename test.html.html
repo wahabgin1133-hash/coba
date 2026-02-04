@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun, Mas Epand!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        header {
+            margin-top: 30px;
+            margin-bottom: 20px;
+            animation: fadeIn 1.5s ease-out;
+        }
+        
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.2);
+            color: #FFD700;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .birthday-card {
+            background-color: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px auto;
+            max-width: 800px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: slideUp 1s ease-out;
+        }
+        
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            border: 5px solid #FFD700;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            background-color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .profile-img img:hover {
+            transform: scale(1.05);
+        }
+        
+        .photo-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 10px;
+        }
+        
+        .photo-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        
+        .message {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            text-align: left;
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #FFD700;
+        }
+        
+        .counter {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .counter-item {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 20px 15px;
+            min-width: 120px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .counter-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .counter-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #FFD700;
+            display: block;
+        }
+        
+        .counter-label {
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+        
+        .wish-button {
+            background: linear-gradient(to right, #FFD700, #FFA500);
+            color: #333;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 20px 0;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+        
+        .wish-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.6);
+        }
+        
+        .wish-message {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 25px;
+            display: none;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .wish-message.show {
+            display: block;
+        }
+        
+        .cake {
+            position: relative;
+            width: 200px;
+            height: 100px;
+            margin: 40px auto;
+        }
+        
+        .cake-bottom {
+            width: 180px;
+            height: 50px;
+            background: linear-gradient(to right, #e25822, #ff9a56);
+            border-radius: 10px 10px 0 0;
+            margin: 0 auto;
+        }
+        
+        .cake-middle {
+            width: 150px;
+            height: 40px;
+            background: linear-gradient(to right, #ff9a56, #ffcc7f);
+            border-radius: 10px 10px 0 0;
+            margin: 0 auto;
+        }
+        
+        .cake-top {
+            width: 120px;
+            height: 30px;
+            background: linear-gradient(to right, #ffcc7f, #fff1c1);
+            border-radius: 10px 10px 0 0;
+            margin: 0 auto;
+        }
+        
+        .candle {
+            width: 10px;
+            height: 40px;
+            background: linear-gradient(to top, #ff0000, #ff6666);
+            margin: 0 auto;
+            position: relative;
+            top: -10px;
+        }
+        
+        .flame {
+            width: 20px;
+            height: 30px;
+            background: linear-gradient(to top, #ff9900, #ffff00);
+            border-radius: 50% 50% 20% 20%;
+            margin: 0 auto;
+            position: relative;
+            top: -40px;
+            animation: flicker 0.5s infinite alternate;
+        }
+        
+        .balloons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .balloon {
+            width: 60px;
+            height: 80px;
+            border-radius: 50%;
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .balloon:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 30px;
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .balloon:nth-child(1) {
+            background: radial-gradient(circle at 30% 30%, #ff4d4d, #cc0000);
+            animation-delay: 0s;
+        }
+        
+        .balloon:nth-child(2) {
+            background: radial-gradient(circle at 30% 30%, #4dff4d, #00cc00);
+            animation-delay: 0.5s;
+        }
+        
+        .balloon:nth-child(3) {
+            background: radial-gradient(circle at 30% 30%, #4d4dff, #0000cc);
+            animation-delay: 1s;
+        }
+        
+        .balloon:nth-child(4) {
+            background: radial-gradient(circle at 30% 30%, #ffff4d, #cccc00);
+            animation-delay: 1.5s;
+        }
+        
+        .balloon:nth-child(5) {
+            background: radial-gradient(circle at 30% 30%, #ff4dff, #cc00cc);
+            animation-delay: 2s;
+        }
+        
+        .photo-gallery {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .photo-item {
+            width: 150px;
+            height: 150px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+            border: 3px solid #FFD700;
+        }
+        
+        .photo-item:hover {
+            transform: scale(1.1);
+            z-index: 10;
+        }
+        
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .photo-caption {
+            margin-top: 5px;
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+        
+        footer {
+            margin-top: 40px;
+            padding: 20px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .heart {
+            color: #ff4d4d;
+            animation: heartbeat 1.2s infinite;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes flicker {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .birthday-card {
+                padding: 20px;
+            }
+            
+            .profile-img {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .counter-item {
+                min-width: 100px;
+                padding: 15px 10px;
+            }
+            
+            .counter-value {
+                font-size: 2rem;
+            }
+            
+            .photo-item {
+                width: 120px;
+                height: 120px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .counter {
+                gap: 10px;
+            }
+            
+            .counter-item {
+                min-width: 80px;
+                padding: 10px 5px;
+            }
+            
+            .counter-value {
+                font-size: 1.8rem;
+            }
+            
+            .photo-item {
+                width: 100px;
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Selamat Ulang Tahun!</h1>
+            <p class="subtitle">Untuk Mas Epand yang terbaik</p>
+        </header>
+        
+        <div class="balloons">
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+        </div>
+        
+        <div class="birthday-card">
+            <div class="profile-img" id="profileImage">
+                <!-- Foto akan dimuat di sini -->
+            </div>
+            
+            <h2>Mas Epand</h2>
+            <p style="margin-bottom: 20px; font-size: 1.3rem;">🎉 Happy Birthday! 🎂</p>
+            
+            <div class="message">
+                <p>Hari ini adalah hari spesial untuk orang yang spesial! Semoga di ulang tahun kali ini, Mas Epand dikelilingi oleh kebahagiaan, kesehatan, dan keberuntungan.</p>
+                <p>Semoga semua impian dan cita-cita Mas Epand segera terwujud, dan semoga tahun ini membawa lebih banyak kesuksesan, kebahagiaan, dan petualangan baru dalam hidup.</p>
+                <p>Teruslah menjadi sosok yang inspiratif dan memberikan dampak positif bagi orang-orang di sekitar. Selamat merayakan hari kelahiranmu!</p>
+            </div>
+            
+            <!-- Galeri foto tambahan -->
+            <h3 style="margin-top: 30px;">Kenangan Indah</h3>
+            <div class="photo-gallery" id="photoGallery">
+                <!-- Foto-foto tambahan akan dimuat di sini -->
+            </div>
+            
+            <div class="cake">
+                <div class="cake-bottom"></div>
+                <div class="cake-middle"></div>
+                <div class="cake-top"></div>
+                <div class="candle"></div>
+                <div class="flame"></div>
+            </div>
+            
+            <div class="counter">
+                <div class="counter-item">
+                    <span id="years" class="counter-value">0</span>
+                    <span class="counter-label">Tahun</span>
+                </div>
+                <div class="counter-item">
+                    <span id="months" class="counter-value">0</span>
+                    <span class="counter-label">Bulan</span>
+                </div>
+                <div class="counter-item">
+                    <span id="days" class="counter-value">0</span>
+                    <span class="counter-label">Hari</span>
+                </div>
+                <div class="counter-item">
+                    <span id="hours" class="counter-value">0</span>
+                    <span class="counter-label">Jam</span>
+                </div>
+                <div class="counter-item">
+                    <span id="minutes" class="counter-value">0</span>
+                    <span class="counter-label">Menit</span>
+                </div>
+            </div>
+            
+            <button class="wish-button" id="wishBtn">
+                <i class="fas fa-gift"></i> Klik untuk Ucapan Spesial
+            </button>
+            
+            <div class="wish-message" id="wishMessage">
+                <h3>🎈 Ucapan Spesial untuk Mas Epand 🎈</h3>
+                <p id="dynamicWish"></p>
+                <p style="margin-top: 15px;">Dari semua yang mengenal dan menyayangimu. Semoga panjang umur, sehat selalu, dan diberikan kelimpahan dalam segala hal!</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Dibuat dengan <span class="heart">❤️</span> untuk Mas Epand di hari ulang tahunnya</p>
+            <p>© <span id="currentYear"></span> - Selamat Ulang Tahun!</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set tahun saat ini di footer
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            
+            // Load foto profil
+            const profileImage = document.getElementById('profileImage');
+            const img = document.createElement('img');
+            img.src = 'foto.jpg';
+            img.alt = 'Foto Mas Epand';
+            img.onload = function() {
+                profileImage.innerHTML = '';
+                profileImage.appendChild(img);
+            };
+            img.onerror = function() {
+                // Jika foto tidak ditemukan, tampilkan placeholder
+                profileImage.innerHTML = `
+                    <div class="photo-placeholder">
+                        <i class="fas fa-user-circle"></i>
+                        <p>Foto Mas Epand</p>
+                        <p>(foto.jpg)</p>
+                    </div>
+                `;
+                console.log("Foto 'foto.jpg' tidak ditemukan. Pastikan file berada di folder yang sama dengan file HTML.");
+            };
+            
+            // Load galeri foto tambahan (contoh dengan beberapa foto)
+            const photoGallery = document.getElementById('photoGallery');
+            const photoFiles = ['foto1.jpg', 'foto2.jpg', 'foto3.jpg', 'foto4.jpg'];
+            const photoCaptions = [
+                "Momen Bahagia",
+                "Senyuman Terindah", 
+                "Kenangan Bersama",
+                "Saat Spesial"
+            ];
+            
+            photoFiles.forEach((file, index) => {
+                const photoItem = document.createElement('div');
+                photoItem.className = 'photo-item';
+                
+                const img = document.createElement('img');
+                img.src = file;
+                img.alt = `Foto kenangan ${index + 1}`;
+                
+                img.onerror = function() {
+                    // Jika foto tidak ditemukan, ganti dengan placeholder
+                    this.style.display = 'none';
+                    photoItem.innerHTML = `
+                        <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);color:white;">
+                            <i class="fas fa-image"></i>
+                        </div>
+                    `;
+                };
+                
+                photoItem.appendChild(img);
+                photoGallery.appendChild(photoItem);
+                
+                // Tambahkan caption (opsional)
+                const caption = document.createElement('div');
+                caption.className = 'photo-caption';
+                caption.textContent = photoCaptions[index] || `Foto ${index + 1}`;
+                photoItem.appendChild(caption);
+            });
+            
+            // Waktu lahir (contoh: 1 Januari 1990)
+            // Ganti dengan tanggal lahir Mas Epand yang sebenarnya
+            const birthDate = new Date('1990-01-01');
+            const now = new Date();
+            
+            // Hitung usia dalam tahun, bulan, hari
+            let years = now.getFullYear() - birthDate.getFullYear();
+            let months = now.getMonth() - birthDate.getMonth();
+            let days = now.getDate() - birthDate.getDate();
+            
+            if (days < 0) {
+                months--;
+                // Hitung hari dalam bulan sebelumnya
+                const lastMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+                days += lastMonth.getDate();
+            }
+            
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+            
+            // Update counter
+            document.getElementById('years').textContent = years;
+            document.getElementById('months').textContent = months;
+            document.getElementById('days').textContent = days;
+            
+            // Update waktu real-time
+            function updateTime() {
+                const now = new Date();
+                document.getElementById('hours').textContent = now.getHours().toString().padStart(2, '0');
+                document.getElementById('minutes').textContent = now.getMinutes().toString().padStart(2, '0');
+            }
+            
+            updateTime();
+            setInterval(updateTime, 60000); // Update setiap menit
+            
+            // Tombol ucapan spesial
+            document.getElementById('wishBtn').addEventListener('click', function() {
+                const wishMessage = document.getElementById('wishMessage');
+                const dynamicWish = document.getElementById('dynamicWish');
+                
+                // Array ucapan ulang tahun
+                const wishes = [
+                    "Semoga setiap langkahmu dipenuhi dengan kebahagiaan dan kesuksesan yang tak terhingga!",
+                    "Semoga tahun ini membawa lebih banyak tawa, cinta, dan petualangan yang mengasyikkan!",
+                    "Semoga kesehatan dan kesejahteraan selalu menyertaimu di setiap perjalanan hidup!",
+                    "Semoga impian dan harapanmu menjadi kenyataan, dan setiap hari dipenuhi dengan berkah!",
+                    "Semoga kamu terus menjadi sumber inspirasi bagi semua orang di sekitarmu!"
+                ];
+                
+                // Pilih ucapan acak
+                const randomWish = wishes[Math.floor(Math.random() * wishes.length)];
+                dynamicWish.textContent = randomWish;
+                
+                // Tampilkan pesan
+                wishMessage.classList.add('show');
+                
+                // Ubah teks tombol
+                this.innerHTML = '<i class="fas fa-star"></i> Ucapan Ulang Tahun Spesial!';
+                this.style.background = 'linear-gradient(to right, #FF416C, #FF4B2B)';
+                
+                // Tambah animasi konfeti
+                createConfetti();
+            });
+            
+            // Fungsi untuk efek konfeti
+            function createConfetti() {
+                const colors = ['#FFD700', '#FF416C', '#4CAF50', '#2196F3', '#FF9800'];
+                const confettiCount = 100;
+                
+                for (let i = 0; i < confettiCount; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.style.position = 'fixed';
+                    confetti.style.width = '10px';
+                    confetti.style.height = '10px';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    confetti.style.top = '-20px';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.zIndex = '9999';
+                    confetti.style.pointerEvents = 'none';
+                    
+                    document.body.appendChild(confetti);
+                    
+                    // Animasi jatuh
+                    const animation = confetti.animate([
+                        { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                        { transform: `translateY(${window.innerHeight + 20}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                    ], {
+                        duration: Math.random() * 3000 + 2000,
+                        easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+                    });
+                    
+                    // Hapus elemen setelah animasi selesai
+                    animation.onfinish = () => confetti.remove();
+                }
+            }
+            
+            // Efek hover pada balon
+            const balloons = document.querySelectorAll('.balloon');
+            balloons.forEach(balloon => {
+                balloon.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.2)';
+                });
+                
+                balloon.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+            
+            // Tambah efek suara klik (opsional)
+            const clickSound = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3');
+            document.getElementById('wishBtn').addEventListener('click', function() {
+                clickSound.currentTime = 0;
+                clickSound.play().catch(e => console.log("Autoplay diblokir, tidak masalah!"));
+            });
+            
+            // Tambah efek musik latar (opsional)
+            const birthdayMusic = new Audio('https://assets.mixkit.co/music/preview/mixkit-happy-birthday-to-you-443.mp3');
+            birthdayMusic.loop = true;
+            birthdayMusic.volume = 0.3;
+            
+            // Tombol untuk memutar musik (opsional)
+            const musicButton = document.createElement('button');
+            musicButton.innerHTML = '<i class="fas fa-music"></i>';
+            musicButton.style.position = 'fixed';
+            musicButton.style.bottom = '20px';
+            musicButton.style.right = '20px';
+            musicButton.style.width = '50px';
+            musicButton.style.height = '50px';
+            musicButton.style.borderRadius = '50%';
+            musicButton.style.background = '#FFD700';
+            musicButton.style.color = '#333';
+            musicButton.style.border = 'none';
+            musicButton.style.fontSize = '1.2rem';
+            musicButton.style.cursor = 'pointer';
+            musicButton.style.boxShadow = '0 4px 8px rgba(0,0,0,0.2)';
+            musicButton.style.zIndex = '1000';
+            musicButton.title = 'Putar musik ulang tahun';
+            
+            let isPlaying = false;
+            musicButton.addEventListener('click', function() {
+                if (isPlaying) {
+                    birthdayMusic.pause();
+                    this.innerHTML = '<i class="fas fa-music"></i>';
+                    this.style.background = '#FFD700';
+                } else {
+                    birthdayMusic.play().catch(e => {
+                        console.log("Autoplay musik diblokir, klik tombol untuk memutar.");
+                        this.innerHTML = '<i class="fas fa-play"></i>';
+                    });
+                    this.innerHTML = '<i class="fas fa-pause"></i>';
+                    this.style.background = '#FF416C';
+                }
+                isPlaying = !isPlaying;
+            });
+            
+            document.body.appendChild(musicButton);
+        });
+    </script>
+</body>
+</html>
